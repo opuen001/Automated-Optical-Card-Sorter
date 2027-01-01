@@ -2,7 +2,7 @@
 
 A standalone, dual-microcontroller mechatronic system that optically classifies and sorts *Magic: The Gathering* (MTG) cards by color without an external PC or cloud service. Built for ME133 (Introduction to Mechatronics) at UC Riverside.
 
-> **[Insert GIF or Photo of the Assembled Sorter Here]**
+ ![Assembled Card Sorter](images/fully-assembled.png)
 
 ## Key Results
 * **96% End-to-End Sorting Accuracy** (96/100 cards) across 5 randomized 20-card trials.
@@ -13,7 +13,7 @@ A standalone, dual-microcontroller mechatronic system that optically classifies 
 
 ## System Architecture
 
-> **[Insert System Block Diagram / Wiring Schematic Here]**
+ ![Wiring Schematic](images/Wiring.png)
 
 1. **User Input:** The operator selects a target color (Red, Blue, Green, White, or Black) using 5 pushbuttons. The Arduino Uno R4's built-in 8×12 LED matrix displays the selection (`R`, `B`, `G`, `W`, `Bk`); a second press confirms and starts sorting.
 2. **Optical Sensing (ESP32-CAM):** On receiving a `SNAP` command over UART, the ESP32-CAM flushes the stale buffer, captures a fresh QVGA (320×240) RGB565 frame with locked manual exposure/white balance, and computes average and peak RGB values across a 111×38 pixel region of interest (ROI) masked to the card's mana symbol.
@@ -43,7 +43,8 @@ Raw RGB values overlapped heavily across colors due to lighting and print varian
 | 3 | $1.05 \le r_{GR} \le 1.19$ and $R_p - 1.25 B_p \ge 74$ | **White** |
 | 3 | $1.05 \le r_{GR} \le 1.19$ and $R_p - 1.25 B_p < 74$ | **Black** |
 
-> **[Insert Calibration Scatter Plots (Figure 5) Here]**
+ ![Color Ratios](images/color-ratios.png)
+ ![Black vs White](images/black-vs-white.png)
 
 ---
 
